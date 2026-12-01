@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#15242c">
+<title>Quick Message · Akshardham</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#15242c;--green:#179a68;--green-d:#127a53;--bg:#f3f6f5;--card:#fff;--line:#dfe6e3;--muted:#5f6f69;--soft:#e8f5ef;--err:#b42318}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,'Noto Sans Devanagari',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+  header{background:var(--ink);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+  header h1{font-size:1.05rem;margin:0;flex:1;font-weight:700}
+  header .back{background:none;border:0;color:#fff;font-size:1.3rem;padding:0 4px;line-height:1}
+  header .me{background:rgba(255,255,255,.12);border:0;color:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:.82rem}
+  main{max-width:640px;margin:0 auto;padding:14px 16px 90px}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .lbl{font-size:.8rem;font-weight:600;color:var(--muted);margin:0 0 7px;text-transform:none}
+  .txt{position:relative}
+  textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 52px 12px 12px;font:inherit;font-size:1rem;min-height:110px;resize:vertical;color:var(--ink);background:#fbfdfc}
+  textarea:focus,input:focus{outline:none;border-color:var(--green)}
+  .mic{position:absolute;right:8px;bottom:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--soft);font-size:1.15rem}
+  .mic.on{background:var(--green);color:#fff;animation:pulse 1.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(23,154,104,.5)}70%{box-shadow:0 0 0 12px rgba(23,154,104,0)}100%{box-shadow:0 0 0 0 rgba(23,154,104,0)}}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+  .chips:last-child{margin-bottom:0}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:.86rem;color:var(--ink)}
+  .chip.sel{background:var(--green);border-color:var(--green);color:#fff;font-weight:600}
+  details summary{cursor:pointer;font-size:.86rem;font-weight:600;color:var(--green-d);list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  .row{display:flex;gap:8px;margin-top:10px}
+  input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;background:#fbfdfc;color:var(--ink)}
+  .go{width:100%;border:0;border-radius:14px;padding:15px;font:inherit;font-size:1.02rem;font-weight:700;color:#fff;background:var(--green);box-shadow:0 10px 22px -12px rgba(23,154,104,.9)}
+  .go:disabled{opacity:.6}
+  .err{background:#fef3f2;color:var(--err);border:1px solid #fecdca;border-radius:12px;padding:10px 12px;margin:12px 0 0;font-size:.9rem}
+  .res h3{font-size:.8rem;margin:0 0 8px;color:var(--muted);font-weight:600;display:flex;justify-content:space-between}
+  .res textarea{min-height:0;padding:10px 12px;border-color:transparent;background:var(--soft);font-size:.98rem;overflow:hidden}
+  .acts{display:flex;gap:8px;margin-top:10px}
+  .acts button{flex:1;border-radius:11px;padding:11px;font:inherit;font-weight:600;font-size:.92rem;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  .acts .wa{background:#25d366;border-color:#25d366;color:#fff}
+  .recent button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 2px;font:inherit;color:var(--ink)}
+  .recent button:first-of-type{border-top:0}
+  .recent small{color:var(--muted);display:block;font-size:.75rem}
+  .recent .t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.9rem}
+  .skel{height:70px;border-radius:12px;background:linear-gradient(90deg,#e9efec 25%,#f5f8f7 50%,#e9efec 75%);background-size:200% 100%;animation:sh 1.2s infinite}
+  @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.88rem;opacity:0;transition:.2s;pointer-events:none;z-index:20}
+  .toast.show{opacity:1}
+  .ov{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}
+  .ov .box{width:100%;max-width:380px;padding:22px}
+  .ov h2{margin:0 0 4px;font-size:1.2rem}
+  .ov p{margin:0 0 16px;color:var(--muted);font-size:.9rem}
+  .ov input{width:100%;margin-bottom:10px;padding:12px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <button class="back" id="backBtn" hidden onclick="location.href='plot-crm-demo.html'" aria-label="Plot CRM">←</button>
+  <h1>✍️ Quick Message</h1>
+  <button class="me" id="meBtn" onclick="showSetup()"></button>
+</header>
+
+<main>
+  <div class="box">
+    <p class="lbl">Say it in your own words, typed or spoken…</p>
+    <div class="txt">
+      <textarea id="text" placeholder="e.g. you were coming, did not pick up, said you would call in 2 minutes…"></textarea>
+      <button class="mic" id="mic" hidden onclick="toggleMic()" aria-label="Speak">🎤</button>
+    </div>
+  </div>
+
+  <div class="box">
+    <p class="lbl">Who is it for?</p>
+    <div class="chips" data-k="recipient"></div>
+    <p class="lbl">What is it about?</p>
+    <div class="chips" data-k="type"></div>
+    <p class="lbl">Language</p>
+    <div class="chips" data-k="language"></div>
+    <p class="lbl">Emoji</p>
+    <div class="chips" data-k="emoji"></div>
+  </div>
+
+  <div class="box">
+    <details id="more">
+      <summary>＋ Name / WhatsApp number (optional)</summary>
+      <div class="row"><input id="rname" placeholder="Their name (e.g. Sharma)"></div>
+      <div class="row"><input id="rphone" type="tel" inputmode="numeric" placeholder="WhatsApp number (10 digits)"></div>
+    </details>
+  </div>
+
+  <button class="go" id="go" onclick="generate()">✨ Write the message</button>
+  <div class="err" id="err" hidden></div>
+
+  <div id="results"></div>
+
+  <div class="box recent" id="recentBox" hidden>
+    <p class="lbl">Recent (your last 10)</p>
+    <div id="recent"></div>
+  </div>
+</main>
+
+<div class="ov" id="setup" hidden>
+  <div class="box">
+    <h2>🙏 Hello</h2>
+    <p>Enter your name and the team access code once.<br><small>Opened from Plot CRM, your login is used and no code is needed.</small></p>
+    <input id="sName" placeholder="Your name" autocomplete="name">
+    <input id="sCode" placeholder="Team access code" autocomplete="off">
+    <button class="go" id="sGo" onclick="saveSetup()">Start</button>
+    <div class="err" id="sErr" hidden></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// DEMO MODE: stands in for the AKD AI Gateway (Apps Script). The real gateway checks the Plot CRM login,
+// rate-limits each user, calls Gemini or Claude with the rewrite rules, retries a busy model, falls back to a
+// second one and logs every call to a Usage_Log sheet. Here the AI step is simulated with sample output.
+(function () {
+  try { if (!localStorage.getItem('qm_user')) { localStorage.setItem('qm_user', JSON.stringify('Amit')); localStorage.setItem('qm_code', JSON.stringify('demo')); } } catch (e) {}
+  const SAMPLE = 'aap aane wale the, phone nahi uthaya, 2 min mein call ka bola tha, call nahi kiya';
+  const OUT = {
+    english: { short: "Hello ji, you may have got busy today. Whenever you have time, just let me know and I'll call you.",
+      medium: "Hello ji, I think you got busy with something today, no problem at all. Whenever it suits you, please let me know and I'll call you back. I'm happy to help with anything about the plots.",
+      detailed: "Hello ji,\n\nI hope you are doing well. You were planning to come today and I think something important must have come up, which is completely fine.\n\nWhenever you have a few minutes, just send me a message and I'll call you at a time that suits you. If you'd like, I can also arrange the site visit on another day.\n\nThank you,\nAmit, Akshardham Associates" },
+    hinglish: { short: "Namaste ji, aap shayad kisi kaam mein vyast ho gaye honge. Jab bhi samay mile, bata dijiye, main call kar loonga.",
+      medium: "Namaste ji, lagta hai aaj aap kisi kaam mein vyast ho gaye, koi baat nahi. Jab bhi aapko theek lage, bata dijiye, main aapko call kar loonga. Plot ke baare mein koi bhi madad chahiye to zaroor batayein.",
+      detailed: "Namaste ji,\n\nUmeed hai aap theek honge. Aap aaj aane wale the, shayad koi zaroori kaam aa gaya hoga, bilkul koi baat nahi.\n\nJab bhi aapke paas thoda samay ho, ek message kar dijiye, main aapke hisaab se call kar loonga. Chahein to site visit kisi aur din bhi rakh sakte hain.\n\nDhanyavaad,\nAmit, Akshardham Associates" },
+    hindi: { short: "नमस्ते जी, शायद आप किसी काम में व्यस्त हो गए होंगे। जब भी समय मिले, बता दीजिए, मैं कॉल कर लूँगा।",
+      medium: "नमस्ते जी, लगता है आज आप किसी काम में व्यस्त हो गए, कोई बात नहीं। जब भी आपको ठीक लगे, बता दीजिए, मैं आपको कॉल कर लूँगा।",
+      detailed: "नमस्ते जी,\n\nउम्मीद है आप ठीक होंगे। आप आज आने वाले थे, शायद कोई ज़रूरी काम आ गया होगा, बिल्कुल कोई बात नहीं।\n\nजब भी आपके पास थोड़ा समय हो, एक मैसेज कर दीजिए, मैं आपके हिसाब से कॉल कर लूँगा।\n\nधन्यवाद,\nअमित, Akshardham Associates" }
+  };
+  const generic = (t, p) => { const who = p.recipientName ? p.recipientName + ' ji' : 'ji';
+    return { short: 'Hello ' + who + ', ' + t.replace(/\s+/g, ' ').slice(0, 90) + '.',
+      medium: 'Hello ' + who + ',\n' + t.replace(/\s+/g, ' ') + '\nPlease let me know if you need anything.',
+      detailed: 'Hello ' + who + ',\n\n' + t.replace(/\s+/g, ' ') + '\n\nPlease let me know if you need anything at all.\n\nThank you,\nAmit\n\n(Demo: the AI step is simulated here. Try the sample sentence to see a real rewrite.)' }; };
+  const realFetch = window.fetch.bind(window);
+  window.fetch = async (url, opt) => {
+    if (String(url) !== 'demo://gateway') return realFetch(url, opt);
+    const b = JSON.parse(opt.body); await new Promise(r => setTimeout(r, b.action === 'rewrite' ? 1100 : 200));
+    let out;
+    if (b.action === 'ping') out = { ok: true, data: { pong: true } };
+    else if (b.action === 'rewrite') { const t = String(b.payload.text || '').trim();
+      out = { ok: true, data: /phone nahi uthaya|did not pick up|didn.t pick up/i.test(t) ? OUT[b.payload.language] || OUT.english : generic(t, b.payload) }; }
+    else out = { ok: false, error: 'This feature comes in a later phase.' };
+    return new Response(JSON.stringify(out), { headers: { 'Content-Type': 'application/json' } });
+  };
+  document.addEventListener('DOMContentLoaded', () => {
+    const box = document.querySelector('.txt'); if (!box) return;
+    box.insertAdjacentHTML('afterend', '<button type="button" id="demo-sample" style="margin-top:8px;border:1.5px dashed #179a68;background:#e8f5ef;color:#127a53;border-radius:10px;padding:8px 12px;font:inherit;font-size:.85rem;font-weight:600">Try the sample: a customer who did not come and did not pick up</button>');
+    document.getElementById('demo-sample').onclick = () => { document.getElementById('text').value = SAMPLE; };
+    const tag = document.createElement('div'); tag.textContent = 'Demo · AI simulated';
+    tag.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:30;background:#15242c;color:#fff;font:600 11px/1 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:99px;opacity:.85;pointer-events:none';
+    document.body.appendChild(tag);
+  });
+})();
+</script>
+<script>
+// AI Gateway ka web app URL (Apps Script → Deploy → Web app). Key yahan NAHI hoti — wo server pe hai.
+const GATEWAY_URL = 'demo://gateway';
+const TOOL = 'quick-message';
+
+const OPTS = {
+  recipient: [['customer','👤 Customer'],['office','🏢 Office/Team'],['boss','🙏 Boss/Senior'],['agent','🤝 Agent/Partner'],['vendor','🧱 Contractor/Vendor'],['personal','❤️ Personal']],
+  type: [['info','Information'],['followup','Follow-up'],['thanks','Thank you'],['wishes','Wishes'],['visit','Site visit invite'],['sorry','Apology'],['leave','Leave'],['other','Other']],
+  language: [['hinglish','Hinglish'],['hindi','Hindi'],['english','English']],
+  emoji: [['0','No'],['1','Yes 😊']]
+};
+const LEN = [['short','Short'],['medium','Medium'],['detailed','Detailed']];
+
+const ls = {
+  get(k, d){ try{ const v = localStorage.getItem('qm_'+k); return v === null ? d : JSON.parse(v); }catch(_){ return d; } },
+  set(k, v){ try{ localStorage.setItem('qm_'+k, JSON.stringify(v)); }catch(_){} }
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let sel = Object.assign({ recipient:'customer', type:'info', language:'english', emoji:'0' }, ls.get('sel', {}));
+
+function toast(m){ const t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 1800); }
+
+function renderChips(){
+  document.querySelectorAll('.chips').forEach(box => {
+    const k = box.dataset.k;
+    box.innerHTML = OPTS[k].map(([v, l]) => `<button class="chip${sel[k] === v ? ' sel' : ''}" onclick="pick('${k}','${v}')">${l}</button>`).join('');
+  });
+}
+function pick(k, v){ sel[k] = v; ls.set('sel', sel); renderChips(); }
+
+/* ── setup ── */
+function me(){ return ls.get('user', '') || (fbUser ? (fbUser.displayName || fbUser.email.split('@')[0]) : ''); }
+function showSetup(){ $('sName').value = me(); $('sCode').value = ls.get('code', ''); $('sCode').hidden = !!fbUser; $('sErr').hidden = true; $('setup').hidden = false; }
+async function saveSetup(){
+  const name = $('sName').value.trim(), code = $('sCode').value.trim();
+  if (!name || (!code && !fbUser)) return showErr('sErr', 'Enter both your name and the code.');
+  $('sGo').disabled = true; $('sGo').textContent = 'Checking…';
+  try {
+    await api('ping', {}, name, code);
+    ls.set('user', name); ls.set('code', code);
+    $('setup').hidden = true; $('meBtn').textContent = '👤 ' + name;
+  } catch (e) { showErr('sErr', e.message); }
+  $('sGo').disabled = false; $('sGo').textContent = 'Start';
+}
+function showErr(id, m){ const el = $(id); el.textContent = m; el.hidden = false; }
+
+/* ── Plot CRM login (same site → wahi session) — ho to access code nahi chahiye ── */
+let fbUser = null;
+/* demo: no Firebase; the sample user is signed in through the gateway mock */
+async function idt(){ try { return fbUser ? await fbUser.getIdToken() : ''; } catch (_) { return ''; } }
+
+/* ── gateway ── */
+async function api(action, payload, user, code){
+  if (GATEWAY_URL.startsWith('PASTE')) throw new Error('The gateway is not connected (set GATEWAY_URL).');
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 35000);
+  let r;
+  try {
+    // text/plain = CORS preflight nahi lagta (Apps Script ke saath zaroori)
+    r = await fetch(GATEWAY_URL, { method:'POST', headers:{ 'Content-Type':'text/plain;charset=utf-8' }, signal: ctl.signal,
+      body: JSON.stringify({ action, accessCode: code || ls.get('code',''), idt: await idt(), user: user || me(), tool: TOOL, payload }) });
+  } catch (e) {
+    throw new Error(e.name === 'AbortError' ? 'This took too long. Check your connection and try again.' : 'No internet. Check your connection and try again.');
+  } finally { clearTimeout(t); }
+  let j; try { j = await r.json(); } catch (_) { throw new Error('The AI is busy. Try again in a minute.'); }
+  if (!j.ok) throw new Error(j.error || 'Something went wrong. Please try again.');
+  return j.data;
+}
+
+/* ── generate ── */
+async function generate(){
+  const text = $('text').value.trim();
+  $('err').hidden = true;
+  if (!text) { $('text').focus(); return showErr('err', 'Type what you want to say, or tap 🎤 and speak.'); }
+  stopMic();
+  const btn = $('go'); btn.disabled = true; btn.textContent = '✨ Writing…';
+  $('results').innerHTML = LEN.map(() => '<div class="box"><div class="skel"></div></div>').join('');
+  const payload = { text, recipient: sel.recipient, type: sel.type, language: sel.language, emoji: sel.emoji === '1', recipientName: $('rname').value.trim() };
+  try {
+    const out = await api('rewrite', payload);
+    showResults(out);
+    const rec = ls.get('recent', []);
+    rec.unshift({ ts: Date.now(), text, payload, out, phone: $('rphone').value.trim() });
+    ls.set('recent', rec.slice(0, 10)); renderRecent();
+  } catch (e) { $('results').innerHTML = ''; showErr('err', e.message); }
+  btn.disabled = false; btn.textContent = '✨ Write the message';
+}
+
+function showResults(out){
+  $('results').innerHTML = LEN.map(([k, l]) => `
+    <div class="box res">
+      <h3><span>${l}</span><span>${(out[k] || '').length} characters</span></h3>
+      <textarea id="r_${k}" rows="2" oninput="fit(this)">${esc(out[k] || '')}</textarea>
+      <div class="acts">
+        <button onclick="copyIt('${k}')">📋 Copy</button>
+        <button class="wa" onclick="waIt('${k}')">📲 WhatsApp</button>
+      </div>
+    </div>`).join('');
+  LEN.forEach(([k]) => fit($('r_' + k)));
+  $('results').firstElementChild.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function fit(el){ el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
+
+async function copyIt(k){
+  const v = $('r_' + k).value;
+  try { await navigator.clipboard.writeText(v); }
+  catch (_) { const el = $('r_' + k); el.select(); document.execCommand('copy'); }
+  toast('Copied ✓');
+}
+function phone10(p){ let d = String(p || '').replace(/\D/g, ''); if (d.length > 10) d = d.replace(/^(91|0)/, ''); return d.length === 10 ? d : ''; }
+function waIt(k){
+  const raw = $('rphone').value.trim(), n = phone10(raw);
+  if (raw && !n) { toast('Enter a 10-digit number'); $('more').open = true; $('rphone').focus(); return; }
+  window.open('https://wa.me/' + (n ? '91' + n : '') + '?text=' + encodeURIComponent($('r_' + k).value), '_blank');
+}
+
+/* ── recent ── */
+function ago(ts){ const m = Math.round((Date.now() - ts) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; }
+function renderRecent(){
+  const rec = ls.get('recent', []);
+  $('recentBox').hidden = !rec.length;
+  const lab = (k, v) => ((OPTS[k].find(o => o[0] === v) || [, ''])[1]);
+  $('recent').innerHTML = rec.map((r, i) => `<button onclick="openRecent(${i})"><span class="t">${esc(r.text)}</span><small>${lab('recipient', r.payload.recipient)} · ${lab('type', r.payload.type)} · ${ago(r.ts)}</small></button>`).join('');
+}
+function openRecent(i){
+  const r = ls.get('recent', [])[i]; if (!r) return;
+  $('text').value = r.text; $('rname').value = r.payload.recipientName || ''; $('rphone').value = r.phone || '';
+  sel = { recipient: r.payload.recipient, type: r.payload.type, language: r.payload.language, emoji: r.payload.emoji ? '1' : '0' };
+  renderChips(); showResults(r.out);
+}
+
+/* ── mic (Web Speech API, hi-IN) ── */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let sr = null;
+if (SR) $('mic').hidden = false;
+function toggleMic(){ sr ? stopMic() : startMic(); }
+function startMic(){
+  const ta = $('text'), base = ta.value ? ta.value.replace(/\s*$/, ' ') : '';
+  sr = new SR(); sr.lang = 'en-IN'; sr.interimResults = true; sr.continuous = true;
+  sr.onresult = e => { let s = ''; for (let i = 0; i < e.results.length; i++) s += e.results[i][0].transcript; ta.value = base + s; };
+  sr.onerror = e => { if (e.error === 'not-allowed') toast('Allow the microphone'); stopMic(); };
+  sr.onend = () => stopMic();
+  try { sr.start(); $('mic').classList.add('on'); toast('Speak… 🎤'); } catch (_) { stopMic(); }
+}
+function stopMic(){ if (sr) { const r = sr; sr = null; try { r.stop(); } catch (_) {} } $('mic').classList.remove('on'); }
+
+/* ── start ── */
+renderChips(); renderRecent();
+const nParam = new URLSearchParams(location.search).get('n');
+if (nParam) ls.set('user', nParam.trim().slice(0, 40));   // Plot CRM se aaya — wahi naam
+function refresh(){
+  $('backBtn').hidden = !fbUser;
+  if (me() && (fbUser || ls.get('code', ''))) { $('setup').hidden = true; $('meBtn').textContent = '👤 ' + me(); }
+  else showSetup();
+}
+let authKnown = false;
+authKnown = true; refresh();
+setTimeout(() => { if (!authKnown) refresh(); }, 4000);   // Firebase load na ho to code wala raasta
+</script>
+</body>
+</html>
